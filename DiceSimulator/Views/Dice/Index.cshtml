@@ -1,0 +1,67 @@
+@using DiceSimulator.Models
+@{
+    ViewData["Title"] = "Симулятор кубиков";
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h1 class="display-4">🎲 Симулятор кубиков</h1>
+        <p class="lead">Выберите количество кубиков для броска (от 1 до 10)</p>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger text-center">@TempData["Error"]</div>
+    }
+
+    <form asp-controller="Dice" asp-action="Roll" method="get" class="row justify-content-center mb-4">
+        <div class="col-auto">
+            <label for="NumberOfDice" class="form-label">Количество кубиков:</label>
+            <input type="number" id="NumberOfDice" name="NumberOfDice" class="form-control" min="1" max="10" value="2" required />
+        </div>
+        <div class="col-auto d-flex align-items-end">
+            <button type="submit" class="btn btn-primary">Бросить</button>
+        </div>
+    </form>
+
+    <hr />
+    <h3 class="text-center mb-3">Последние 5 бросков</h3>
+    @{
+        var recentRolls = ViewBag.RecentRolls as List<DiceRoll>;
+    }
+
+    @if (recentRolls != null && recentRolls.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Время</th>
+                        <th>Кубиков</th>
+                        <th>Результат</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var roll in recentRolls)
+                    {
+                        <tr>
+                            <td>@roll.RollTime.ToString("HH:mm:ss")</td>
+                            <td>@roll.NumberOfDice</td>
+                            <td>@roll.Result</td>
+                            <td><strong>@roll.Sum</strong></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted text-center">История бросков пока пуста.</p>
+    }
+
+    <div class="text-center mt-3">
+        <a asp-controller="Dice" asp-action="History" class="btn btn-outline-secondary">📜 Вся история бросков</a>
+    </div>
+</div>

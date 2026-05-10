@@ -1,0 +1,27 @@
+@model DiceSimulator.Models.DiceRoll
+@{
+    ViewData["Title"] = "Результат броска";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">🎲 Результат броска</h4>
+                </div>
+                <div class="card-body text-center">
+                    <p class="fs-5">Вы бросили <strong>@Model.NumberOfDice</strong> кубиков</p>
+                    <hr />
+                    <p class="display-6 mb-2">Результаты: <span class="badge bg-success fs-4">@Model.Result</span></p>
+                    <p class="fs-4">Сумма: <strong>@Model.Sum</strong></p>
+                    <p class="text-muted small">Время броска: @Model.RollTime.ToString("dd.MM.yyyy HH:mm:ss")</p>
+                </div>
+            </div>
+            <div class="text-center mt-4 d-grid gap-2 col-8 mx-auto">
+                <a asp-controller="Dice" asp-action="Index" class="btn btn-primary">🔄 Бросить снова</a>
+                <a asp-controller="Dice" asp-action="History" class="btn btn-outline-secondary">📜 Посмотреть историю</a>
+            </div>
+        </div>
+    </div>
+</div>
